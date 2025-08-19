@@ -1,0 +1,84 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <string.h>
+
+#define NUM_CARTAS 5
+
+typedef struct {
+    char nome[50];
+    int ataque;
+    int defesa;
+    int magia;
+} Carta;
+
+void exibirCarta(Carta c) {
+    printf("\n--- %s ---\n", c.nome);
+    printf("Ataque: %d\n", c.ataque);
+    printf("Defesa: %d\n", c.defesa);
+    printf("Magia:  %d\n", c.magia);
+}
+
+int escolherAtributo() {
+    int opcao;
+    printf("\nEscolha o atributo para disputar:\n");
+    printf("1 - Ataque\n");
+    printf("2 - Defesa\n");
+    printf("3 - Magia\n");
+    printf("Opção: ");
+    scanf("%d", &opcao);
+    return opcao;
+}
+
+int obterValorAtributo(Carta c, int atributo) {
+    switch (atributo) {
+        case 1: return c.ataque;
+        case 2: return c.defesa;
+        case 3: return c.magia;
+        default: return -1;
+    }
+}
+
+int main() {
+    srand(time(NULL));
+
+    Carta cartas[NUM_CARTAS] = {
+        {"Guerreiro Flamejante", 90, 60, 40},
+        {"Mago Sombrio", 50, 40, 95},
+        {"Dragão de Gelo", 80, 70, 60},
+        {"Fênix Dourada", 75, 65, 85},
+        {"Cavaleiro de Aço", 85, 90, 30}
+    };
+
+    // Sorteia cartas diferentes
+    int idxJogador = rand() % NUM_CARTAS;
+    int idxComputador;
+    do {
+        idxComputador = rand() % NUM_CARTAS;
+    } while (idxComputador == idxJogador);
+
+    Carta cartaJogador = cartas[idxJogador];
+    Carta cartaComputador = cartas[idxComputador];
+
+    printf("\n=== Sua carta ===");
+    exibirCarta(cartaJogador);
+
+    int atributo = escolherAtributo();
+
+    int valorJogador = obterValorAtributo(cartaJogador, atributo);
+    int valorComputador = obterValorAtributo(cartaComputador, atributo);
+
+    printf("\n=== Carta do Computador ===");
+    exibirCarta(cartaComputador);
+
+    printf("\n=== Resultado ===\n");
+    if (valorJogador > valorComputador) {
+        printf("Você venceu! 🏆\n");
+    } else if (valorJogador < valorComputador) {
+        printf("Você perdeu. 😢\n");
+    } else {
+        printf("Empate!\n");
+    }
+
+    return 0;
+}
